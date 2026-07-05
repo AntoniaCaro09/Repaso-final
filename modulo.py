@@ -68,3 +68,97 @@ def actualizar_precio(codigo, nuevo_precio, productos):
             return True
 
     return False
+
+# ==========================
+# STOCK POR CATEGORÍA
+# ==========================
+
+def stock_categoria(categoria, productos, inventario):
+
+    total = 0
+
+    for codigo in productos:
+        if productos[codigo][1].lower() == categoria.lower():
+            total += inventario[codigo][0]
+
+    print("Stock total:", total)
+
+#-------------- Buscar por precio ---------------------
+
+def buscar_precio(precio_min, precio_max, productos, inventario):
+
+    lista = []
+
+    for codigo in productos:
+
+        precio = productos[codigo][2]
+        stock = inventario[codigo][0]
+
+        if precio_min <= precio <= precio_max and stock > 0:
+            lista.append((productos[codigo][0], codigo))
+
+    lista.sort()
+
+    if len(lista) == 0:
+        print("No existen productos en ese rango.")
+    else:
+        for nombre, codigo in lista:
+            print(f"{nombre}--{codigo}")
+
+
+# ==========================
+# AGREGAR PRODUCTO
+# ==========================
+
+def agregar_producto(codigo, nombre, categoria,
+                     precio, disponible,
+                     stock, vendidos,
+                     productos, inventario):
+
+    if codigo in productos:
+        return False
+
+    productos[codigo] = [
+        nombre,
+        categoria,
+        precio,
+        disponible
+    ]
+
+    inventario[codigo] = [
+        stock,
+        vendidos
+    ]
+
+    return True
+
+#--------------- Eliminar producto -----------------
+
+def eliminar_producto(codigo, productos, inventario):
+
+    codigo = codigo.upper()
+
+    for c in list(productos.keys()):
+
+        if c.upper() == codigo:
+            del productos[c]
+            del inventario[c]
+            return True
+
+    return False
+
+#------------------ Mostrar productos --------------------
+
+def mostrar_productos(productos, inventario):
+
+    for codigo in productos:
+
+        print("CODIGO:", codigo)
+        print("-" * 25)
+        print("Nombre:", productos[codigo][0])
+        print("Categoría:", productos[codigo][1])
+        print("Precio: $", productos[codigo][2])
+        print("Disponible:", productos[codigo][3])
+        print("Stock:", inventario[codigo][0])
+        print("Vendidos:", inventario[codigo][1])
+        print("-" * 25)
