@@ -44,4 +44,27 @@ def validar_vendidos(vendidos):
     except:
         return False
 
+#-.-------- Buscar código --------------
 
+def buscar_codigo(codigo, productos):
+    codigo = codigo.upper()
+
+    for c in productos:
+        if c.upper() == codigo:
+            return True
+
+    return False
+
+
+#----------- Actualizar precio --------------------
+
+def actualizar_precio(codigo, nuevo_precio, productos):
+
+    codigo = codigo.upper()
+
+    for c in productos:
+        if c.upper() == codigo:
+            productos[c][2] = nuevo_precio
+            return True
+
+    return False
